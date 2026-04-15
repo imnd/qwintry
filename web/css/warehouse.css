@@ -1,0 +1,39 @@
+.success-flash {
+  background-color: green;
+  color: #FFF;
+}
+
+.error-flash {
+  background-color: red;
+  color: #FFF;
+}
+
+/*
+.searchclear {
+  position: absolute;
+  right: 23px;
+  top: 0;
+  bottom: 0;
+  height: 32px;
+  margin: auto;
+  font-size: 18px;
+  cursor: pointer;
+  color: #ccc;
+}*/
+
+.searchclear {
+  /*position:absolute;
+  right:18px;
+  top:50%;
+  bottom:0;
+  height:41px;
+  margin:auto;*/
+  display: block; 
+  font-size:26px;
+  cursor:pointer;
+  color:#ccc;
+}
+
+textarea.clearable {
+  width: 100%;
+}

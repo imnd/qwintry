@@ -1,0 +1,14 @@
+.navbar {
+  background-color: #168d92;
+}
+
+.navbar-brand {
+    background: none;
+    color: #FFF !important;
+    margin-top: 20px;
+    font-size: 2em;
+}
+
+.navbar-nav a {
+    color: #FFF !important;
+}

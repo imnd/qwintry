@@ -1,0 +1,95 @@
+@startuml
+rectangle USA {
+    rectangle Delaware {
+        (Qwintry)
+        rectangle Stock {
+            :Packer:
+            rectangle Receiving {
+            }
+            rectangle PutAway {
+            }
+            rectangle SpecialRequest {
+            }
+            rectangle Picking {
+            }
+            rectangle Containerization {
+            }
+            rectangle Packing {
+            }
+            rectangle Shipping {
+            }
+            rectangle Outgoing {
+            }
+            [Post for client] as post2
+        }
+        rectangle QwintryAir {
+        }
+        rectangle QwintryEcopost {
+        }
+        rectangle EMS {
+        }
+        rectangle USPS {
+        }
+        rectangle SPSR {
+        }
+    }
+    (Amazon)
+    (Ebay)
+    [post]
+    [post1]
+}
+rectangle Russia {
+    :Customer:
+}
+
+[Post from Amazon] as post
+[Post from Ebay] as post1
+
+:Customer: -> (Qwintry)
+:Customer: -> (Ebay)
+:Customer: -> (Amazon)
+
+(Amazon) -> [post]
+[post] -> :Packer:
+:Packer: .> (Qwintry)
+(Qwintry) .> Receiving
+
+(Ebay) -> [post1]
+[post1] -> :Packer:
+:Packer: .> (Qwintry)
+(Qwintry) .> Receiving
+
+Receiving .> PutAway
+Receiving .> PutAway
+
+:Customer: ..> SpecialRequest
+PutAway ..> SpecialRequest
+PutAway ..> SpecialRequest
+
+SpecialRequest ..> Picking
+SpecialRequest ..> Picking
+
+Picking .> Containerization
+Picking .> Containerization
+
+Containerization ..> Packing
+Containerization ..> Packing
+
+:Customer: .> Shipping
+Packing .> Shipping
+
+Shipping ..> Outgoing
+Outgoing -> [post2]
+
+[post2] -> QwintryAir
+[post2] -> QwintryEcopost
+[post2] -> EMS
+[post2] -> USPS
+[post2] -> SPSR
+
+QwintryAir -> :Customer:
+QwintryEcopost -> :Customer:
+EMS -> :Customer:
+USPS -> :Customer:
+SPSR -> :Customer:
+@enduml

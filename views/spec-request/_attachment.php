@@ -1,0 +1,1 @@
+<div><?= \yii\helpers\Html::a($model->filepath, $model->getUrl()) ?></div>
